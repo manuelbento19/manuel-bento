@@ -22,7 +22,7 @@ export function estimateReadTime(raw: string, locale: string): number {
 }
 
 export async function getArticleReadingTime(_slug: string, locale: Locale): Promise<number> {
-  const content = await getArticleContent(_slug)
+  const content = await getArticleContent(_slug, locale)
   if (!content) return 1
   return estimateReadTime(content, locale)
 }

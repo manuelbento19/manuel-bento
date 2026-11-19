@@ -1,0 +1,71 @@
+---
+title: 'Context Hell — the React devs nightmare'
+wallpaper: '/articles/context.png'
+description: >-
+  This article looks at the challenges of React's Context API, covering issues
+  such as performance and code readability. It offers insights to help
+  developers overcome the complexity and improve state management in their apps.
+date: 2024-09-30
+tags: ['context-api', 'state-management', 'development', 'reactjs', 'webdevelopment']
+---
+
+Imagine you are building a React app that needs a bunch of features — themes, authentication, languages, and so on — and you decide to use the [**Context API**](https://react.dev/learn/passing-data-deeply-with-context) to simplify communication between components. That is a great strategy, since Context helps you avoid [**prop drilling**](https://www.freecodecamp.org/news/prop-drilling-in-react-explained-with-examples/) (passing data from a parent component to a distant child through several levels).
+
+As your app grows, you add new contexts. Which leads to a structure like this one:
+
+<Image
+  className='w-full h-50'
+  src='/articles/context.png'
+  alt='Context Hell'
+  width={600}
+  height={600}
+  priority
+/>
+
+Scary, right? 😶 Although the image may look "merely illustrative", it is not that "illustrative" — it is a real scenario. It may not look real, but it is.
+
+According to the image, the app uses a complex structure of providers. That means every provider adds a new layer of context, which can result in:
+
+- **Unnecessary re-renders:** updates in one context cause re-renders in unaffected components, hurting performance.
+- **Confusing code:** looking at the image, this point is fairly obvious. Code becomes less readable and harder to maintain and refactor when there are many contexts. It can also become really difficult to identify which contexts affect which components, since changes in one context affect other contexts and components in unexpected ways.
+
+Although the Context API offers an elegant solution for sharing state and functions globally, using it improperly leads to the dreaded and much talked about:
+
+## Context Hell
+
+Context Hell refers to the complexity and confusion that can arise from overusing the Context API.
+In some cases, this can make the system hard to understand and work with — which is no different from other software development problems such as:
+
+- [Callback Hell](https://dev.to/trinitypath/entendendo-sobre-callback-hell-em-javascript-blh)
+- [Dependency Hell](https://en.wikipedia.org/wiki/Dependency_hell)
+- [Tutorial Hell](https://mariovarela99.medium.com/tutorial-hell-a-fase-do-copy-past-9ca9c7b92793) (this one should be at the top, since it is where it all begins)
+
+### Causes
+
+1. Overuse of the Context API
+2. There are countless others, but we will focus only on number 1.
+
+### Solutions
+
+1. Split contexts so that each one has a single, well-defined responsibility.
+2. Use contexts only for data that really needs to be shared globally.
+3. Use hooks such as `useMemo` and `useCallback` to optimise components and avoid unnecessary re-renders.
+4. Use state management tools such as [Zustand](https://github.com/pmndrs/zustand) and [@bentoo/state-man](https://www.npmjs.com/package/@bentoo/state-man).
+
+You may be wondering: **how can I tell whether my component is being affected by context usage?**
+
+An ideal solution is to use [React DevTools](https://react.dev/learn/react-developer-tools), a profiling and monitoring tool. It can help you see which components are being re-rendered and why.
+
+### Conclusion
+
+**Context Hell** is a real challenge that can affect the maintainability and performance of your app. But it is possible to minimise these problems with a careful approach, such as:
+
+- Modularising contexts and making sure each one has a clear, well-defined responsibility to avoid overload and confusion.
+- Optimising re-renders with hooks such as `useMemo` and `useCallback`.
+- Using alternatives to the Context API, such as [Zustand](https://github.com/pmndrs/zustand) and [@bentoo/state-man](https://www.npmjs.com/package/@bentoo/state-man).
+
+### References
+
+- [The React Context Hell](https://dev.to/alfredosalzillo/the-react-context-hell-7p4)
+- [Navigating reacts - Context Hell](https://medium.com/@ambrosekibet576/navigating-reacts-context-hell-f6f4fe5dc23a)
+- [ChatGPT](https://chatgpt.com/)

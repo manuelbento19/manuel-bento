@@ -12,6 +12,7 @@ import { getArticleReadingTime } from '@/lib/article-content'
 import ReadingBar from '@/components/ui/reading-bar'
 import PrevNext from '@/app/articles/_partials/prev-next'
 import Giscus from '@/components/ui/giscus'
+import { type Locale } from '@/i18n/config'
 
 const giscusEnabled = Boolean(
   process.env.NEXT_PUBLIC_GISCUS_REPO_ID && process.env.NEXT_PUBLIC_GISCUS_CATEGORY_ID
@@ -22,10 +23,11 @@ export const generateStaticParams = async () =>
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params
-  const meta = getArticleMeta(slug)
+  const locale = await getLocale()
+  const meta = getArticleMeta(slug, locale as Locale)
   if (!meta) notFound()
 
-  const ogImage = `/og/articles/${slug}.png`
+  const ogImage = `/og/articles/${slug}${meta.locale === 'en' ? '-en' : ''}.png`
 
   return {
     title: meta.title,
@@ -35,7 +37,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: meta.description,
       type: 'article',
       siteName: 'Manuel Bento',
-      locale: 'pt_PT',
+      locale: meta.locale === 'en' ? 'en_US' : 'pt_PT',
       url: `https://bentooo.vercel.app/articles/${slug}`,
       publishedTime: new Date(meta.date).toISOString(),
       authors: ['Manuel Bento'],
@@ -53,16 +55,16 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params
-  const meta = getArticleMeta(slug)
-  if (!meta) notFound()
-  const article = await getArticle(slug)
-  if (!article) notFound()
   const locale = await getLocale()
+  const meta = getArticleMeta(slug, locale as Locale)
+  if (!meta) notFound()
+  const article = await getArticle(slug, locale as Locale)
+  if (!article) notFound()
   const t = await getTranslations('common')
   const ta = await getTranslations('articles')
-  const readingTime = await getArticleReadingTime(slug, locale as 'pt' | 'en')
+  const readingTime = await getArticleReadingTime(slug, locale as Locale)
 
-  const articles = getArticles()
+  const articles = getArticles(locale as Locale)
   const index = articles.findIndex((a) => a.slug === slug)
   const prev = index > 0 ? articles[index - 1] : null
   const next = index >= 0 && index < articles.length - 1 ? articles[index + 1] : null

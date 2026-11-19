@@ -2,6 +2,7 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import { bundleMDX } from 'mdx-bundler'
+import { type Locale, defaultLocale } from '@/i18n/config'
 
 export type Article = {
   slug: string
@@ -11,20 +12,30 @@ export type Article = {
   tags: string[]
   date: string
   url: string
+  locale: Locale
   body?: string
 }
 
 const articlesDir = path.join(process.cwd(), 'content', 'articles')
+const translationsDir = path.join(articlesDir, 'en')
 
 function toIsoString(date: unknown): string {
   if (date instanceof Date) return date.toISOString()
   return new Date(date as string).toISOString()
 }
 
-function parseFile(file: string): Article {
-  const raw = fs.readFileSync(path.join(articlesDir, file), 'utf8')
+function resolveArticleFile(slug: string, locale: Locale): { filePath: string; fileLocale: Locale } {
+  const translatedPath = path.join(translationsDir, `${slug}.mdx`)
+  if (locale === 'en' && fs.existsSync(translatedPath)) {
+    return { filePath: translatedPath, fileLocale: 'en' }
+  }
+  return { filePath: path.join(articlesDir, `${slug}.mdx`), fileLocale: 'pt' }
+}
+
+function parseFile(filePath: string, fileLocale: Locale): Article {
+  const raw = fs.readFileSync(filePath, 'utf8')
   const { data } = matter(raw)
-  const slug = file.replace(/\.mdx$/, '')
+  const slug = path.basename(filePath, '.mdx')
 
   return {
     slug,
@@ -33,37 +44,42 @@ function parseFile(file: string): Article {
     wallpaper: data.wallpaper,
     tags: data.tags ?? [],
     date: toIsoString(data.date),
-    url: `/articles/${slug}`
+    url: `/articles/${slug}`,
+    locale: fileLocale
   }
 }
 
-export function getArticles(): Article[] {
+export function getArticles(locale: Locale = defaultLocale): Article[] {
   return fs
     .readdirSync(articlesDir)
     .filter((file) => file.endsWith('.mdx'))
-    .map(parseFile)
+    .map((file) => {
+      const slug = file.replace(/\.mdx$/, '')
+      const { filePath, fileLocale } = resolveArticleFile(slug, locale)
+      return parseFile(filePath, fileLocale)
+    })
     .sort((a, b) => new Date(b.date).valueOf() - new Date(a.date).valueOf())
 }
 
-export function getArticleMeta(slug: string): Article | null {
-  const file = `${slug}.mdx`
-  if (!fs.existsSync(path.join(articlesDir, file))) return null
-  return parseFile(file)
+export function getArticleMeta(slug: string, locale: Locale = defaultLocale): Article | null {
+  const { filePath, fileLocale } = resolveArticleFile(slug, locale)
+  if (!fs.existsSync(filePath)) return null
+  return parseFile(filePath, fileLocale)
 }
 
-export async function getArticle(slug: string): Promise<Article | null> {
-  const meta = getArticleMeta(slug)
-  if (!meta) return null
+export async function getArticle(slug: string, locale: Locale = defaultLocale): Promise<Article | null> {
+  const { filePath, fileLocale } = resolveArticleFile(slug, locale)
+  if (!fs.existsSync(filePath)) return null
 
-  const raw = fs.readFileSync(path.join(articlesDir, `${slug}.mdx`), 'utf8')
+  const raw = fs.readFileSync(filePath, 'utf8')
   const { content } = matter(raw)
-  const { code } = await bundleMDX({ source: content, cwd: articlesDir })
+  const { code } = await bundleMDX({ source: content, cwd: path.dirname(filePath) })
 
-  return { ...meta, body: code }
+  return { ...parseFile(filePath, fileLocale), body: code }
 }
 
-export async function getArticleContent(slug: string): Promise<string | null> {
-  const raw = fs.readFileSync(path.join(articlesDir, `${slug}.mdx`), 'utf8')
-  if (!raw) return null
-  return matter(raw).content
+export async function getArticleContent(slug: string, locale: Locale = defaultLocale): Promise<string | null> {
+  const { filePath } = resolveArticleFile(slug, locale)
+  if (!fs.existsSync(filePath)) return null
+  return matter(fs.readFileSync(filePath, 'utf8')).content
 }

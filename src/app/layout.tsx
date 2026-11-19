@@ -20,48 +20,52 @@ const geistMono = localFont({
   weight: '100 900'
 })
 
-export const metadata: Metadata = {
-  metadataBase: new URL('https://bentooo.vercel.app'),
-  title: {
-    default: 'Manuel Bento - Software Developer',
-    template: '%s | MB'
-  },
-  description: 'Passionate about technology, specialized in Frontend Development.',
-  keywords: ["developer","portfolio","frontend","manuelbento19","Manuel Bento"],
-  alternates: {
-    types: {
-      'application/rss+xml': 'https://bentooo.vercel.app/feed.xml'
-    }
-  },
-  openGraph: {
-    title: 'Manuel Bento',
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale()
+
+  return {
+    metadataBase: new URL('https://bentooo.vercel.app'),
+    title: {
+      default: 'Manuel Bento - Software Developer',
+      template: '%s | MB'
+    },
     description: 'Passionate about technology, specialized in Frontend Development.',
-    url: 'https://bentooo.vercel.app',
-    siteName: 'Manuel Bento',
-    images: [
-      {
-        url: 'https://bentooo.vercel.app/og.png',
-        width: 1200,
-        height: 630,
-      },
-    ],
-    locale: 'pt-PT',
-    type: 'website',
-  },
-  twitter: {
-    title: "Manuel Bento",
-    card: "summary_large_image",
-    images: [
-      {
-        url: 'https://bentooo.vercel.app/og.png',
-        width: 1200,
-        height: 630,
-      },
-    ],
-  },
-  icons: {
-    shortcut: '/favicon.ico',
-  },
+    keywords: ['developer', 'portfolio', 'frontend', 'manuelbento19', 'Manuel Bento'],
+    alternates: {
+      types: {
+        'application/rss+xml': locale === 'en' ? '/feed.en.xml' : '/feed.xml'
+      }
+    },
+    openGraph: {
+      title: 'Manuel Bento',
+      description: 'Passionate about technology, specialized in Frontend Development.',
+      url: 'https://bentooo.vercel.app',
+      siteName: 'Manuel Bento',
+      images: [
+        {
+          url: 'https://bentooo.vercel.app/og.png',
+          width: 1200,
+          height: 630
+        }
+      ],
+      locale: locale === 'en' ? 'en_US' : 'pt_PT',
+      type: 'website'
+    },
+    twitter: {
+      title: 'Manuel Bento',
+      card: 'summary_large_image',
+      images: [
+        {
+          url: 'https://bentooo.vercel.app/og.png',
+          width: 1200,
+          height: 630
+        }
+      ]
+    },
+    icons: {
+      shortcut: '/favicon.ico'
+    }
+  }
 }
 
 export default async function RootLayout({

@@ -66,14 +66,17 @@ function renderCard({ wallpaper }) {
   )
 }
 
-async function main() {
-  await mkdir(outDir, { recursive: true })
+async function mdxFiles(dir) {
+  try {
+    return (await readdir(dir)).filter((file) => file.endsWith('.mdx'))
+  } catch {
+    return []
+  }
+}
 
-  const fonts = await Promise.all([loadFont(400), loadFont(500), loadFont(700), loadFont(800)])
-  const files = (await readdir(articlesDir)).filter((file) => file.endsWith('.mdx'))
-
+async function generate(files, dir, suffix, fonts) {
   for (const file of files) {
-    const raw = await readFile(path.join(articlesDir, file), 'utf8')
+    const raw = await readFile(path.join(dir, file), 'utf8')
     const { data } = matter(raw)
     const slug = file.replace(/\.mdx$/, '')
     const wallpaper = await loadWallpaper(data.wallpaper)
@@ -87,9 +90,19 @@ async function main() {
       }
     )
     const png = new Resvg(svg, { fitTo: { mode: 'width', value: 1200 } }).render().asPng()
-    await writeFile(path.join(outDir, `${slug}.png`), png)
-    console.log(`og: ${slug}.png (${(png.length / 1024).toFixed(0)} kB)`)
+    await writeFile(path.join(outDir, `${slug}${suffix}.png`), png)
+    console.log(`og: ${slug}${suffix}.png (${(png.length / 1024).toFixed(0)} kB)`)
   }
+}
+
+async function main() {
+  await mkdir(outDir, { recursive: true })
+
+  const fonts = await Promise.all([loadFont(400), loadFont(500), loadFont(700), loadFont(800)])
+  const translationsDir = path.join(articlesDir, 'en')
+
+  await generate(await mdxFiles(articlesDir), articlesDir, '', fonts)
+  await generate(await mdxFiles(translationsDir), translationsDir, '-en', fonts)
 }
 
 main().catch((error) => {
