@@ -66,21 +66,21 @@
   },
   "about": {
     "hero": {
-      "title": "Desenvolvedor de Software · Product Builder",
-      "description": "Construo software, exploro ideias de engenharia e transformo conceitos em produtos digitais úteis.",
+      "title": "Desenvolvedor de Software · Líder de Frontend · Product Builder",
+      "description": "Construo software, lidero equipas de frontend e transformo ideias em produtos digitais úteis. Pelo caminho, exploro aplicações práticas de IA.",
       "data": [
-        "Sou desenvolvedor de software e líder de frontend, sediado em Luanda, Angola. Construo aplicações web e mobile, defino arquitetura e ajudo equipas a entregar produtos fiáveis.",
-        "O meu trabalho vive entre engenharia e produto: arquitetura frontend, APIs, modelação de dados e as práticas que mantêm uma base de código saudável. Preocupo-me com decisões técnicas claras, código sustentável e com a experiência de quem usa o que construímos.",
-        "Hoje lidero uma pequena equipa de frontend, coordenando entregas, revendo código e trabalhando de perto com produto e backend para transformar requisitos em soluções técnicas práticas.",
-        "Fora do trabalho com clientes, construo produtos independentes como a Modullum e o Piettro, escrevo sobre software e exploro IA, modelos locais e ferramentas de desenvolvimento. Sou mais útil quando o problema ainda é ambíguo e exige profundidade técnica e sensibilidade de produto."
+        "Sou desenvolvedor de software e líder de frontend, sediado em Luanda, Angola. Construo aplicações web e mobile, defino arquitetura e preocupo-me com os detalhes que tornam o software fiável: qualidade do código, desempenho, developer experience e soluções que crescem sem se tornarem difíceis de manter.",
+        "Grande parte do meu trabalho passa pela liderança técnica. Lidero uma pequena equipa de frontend, coordeno entregas, revejo código e trabalho de perto com produto e backend para resolver problemas complexos e transformar requisitos em decisões técnicas práticas.",
+        "Tenho também um interesse forte por IA aplicada. Exploro LLMs, Retrieval-Augmented Generation, embeddings e pesquisa semântica através de experiências práticas como o Mini RAG, com foco em aplicações que resolvem problemas reais em vez de IA como fim em si. É uma parte importante da forma como continuo a aprender, a par da engenharia de software.",
+        "Fora do trabalho com clientes, construo produtos independentes. Como fundador da Modullum, levei uma ideia para tornar portfólios profissionais mais acessíveis do conceito até uma plataforma funcional, e continuo a construir produtos como o Piettro, a escrever sobre software e a experimentar ferramentas de desenvolvimento. Sou mais útil quando o problema ainda é ambíguo e exige profundidade técnica e sensibilidade de produto."
       ],
       "focus": [
-        "Engenharia de software e arquitetura ponderada",
-        "Developer experience e práticas de engenharia",
-        "Produtos digitais reais, da ideia ao lançamento",
-        "Desenvolvimento frontend e backend",
+        "Engenharia de software e arquitetura frontend",
         "Liderança técnica e tomada de decisão",
-        "Open source e tecnologias emergentes"
+        "IA aplicada: LLMs, RAG e pesquisa semântica",
+        "Product building, da ideia ao lançamento",
+        "Developer experience e qualidade de código",
+        "Open source e experimentação contínua"
       ]
     },
     "headings": [
@@ -217,7 +217,7 @@
     "about": {
       "eyebrow": "Sobre",
       "title": "Engenharia com propósito",
-      "description": "Sou desenvolvedor de software e líder de frontend, com cinco anos de experiência a construir produtos web e mobile. O meu trabalho combina engenharia prática, arquitetura e liderança técnica.",
+      "description": "Sou desenvolvedor de software e líder de frontend, com cinco anos de experiência a construir produtos web e mobile. Combino engenharia prática, arquitetura, liderança técnica e um interesse crescente por IA aplicada e product building.",
       "cta": "Saber mais sobre mim"
     },
     "articles": {

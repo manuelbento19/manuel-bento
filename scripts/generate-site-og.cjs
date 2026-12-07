@@ -129,12 +129,12 @@ function renderCard({ photo }) {
           style: {
             display: 'flex',
             color: '#71717a',
-            fontSize: '28px',
+            fontSize: '22px',
             fontWeight: 500,
-            letterSpacing: '1px'
+            letterSpacing: '0.5px'
           }
         },
-        'Software Developer · Product Builder'
+        'Software Developer · Frontend Lead · Product Builder'
       )
     ),
     el(

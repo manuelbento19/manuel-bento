@@ -26,16 +26,20 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL('https://bentooo.vercel.app'),
     title: {
-      default: 'Manuel Bento — Software Developer · Product Builder',
+      default:
+        'Manuel Bento — Software Developer · Frontend Lead · Product Builder',
       template: '%s | Manuel Bento'
     },
     description:
-      'I build software, explore engineering ideas, and turn concepts into useful digital products. Software developer, frontend lead, and product builder.',
+      'I build software, lead frontend teams, and turn ideas into useful digital products. Software developer, frontend lead, and product builder exploring applied AI.',
     keywords: [
       'Manuel Bento',
       'software developer',
       'product builder',
       'frontend lead',
+      'applied AI',
+      'LLMs',
+      'RAG',
       'software architecture',
       'React',
       'Next.js',
@@ -51,9 +55,10 @@ export async function generateMetadata(): Promise<Metadata> {
       }
     },
     openGraph: {
-      title: 'Manuel Bento — Software Developer · Product Builder',
+      title:
+        'Manuel Bento — Software Developer · Frontend Lead · Product Builder',
       description:
-        'I build software, explore engineering ideas, and turn concepts into useful digital products.',
+        'I build software, lead frontend teams, and turn ideas into useful digital products. Exploring applied AI along the way.',
       url: 'https://bentooo.vercel.app',
       siteName: 'Manuel Bento',
       images: [
@@ -67,9 +72,10 @@ export async function generateMetadata(): Promise<Metadata> {
       type: 'website'
     },
     twitter: {
-      title: 'Manuel Bento — Software Developer · Product Builder',
+      title:
+        'Manuel Bento — Software Developer · Frontend Lead · Product Builder',
       description:
-        'I build software, explore engineering ideas, and turn concepts into useful digital products.',
+        'I build software, lead frontend teams, and turn ideas into useful digital products. Exploring applied AI along the way.',
       card: 'summary_large_image',
       images: [
         {

@@ -66,21 +66,21 @@
   },
   "about": {
     "hero": {
-      "title": "Software Developer · Product Builder",
-      "description": "I build software, explore engineering ideas, and turn concepts into useful digital products.",
+      "title": "Software Developer · Frontend Lead · Product Builder",
+      "description": "I build software, lead frontend teams, and turn ideas into useful digital products. Along the way, I explore practical applications of AI.",
       "data": [
-        "I'm a software developer and frontend lead based in Luanda, Angola. I build web and mobile applications, define architecture, and help teams ship reliable products.",
-        "My work sits between engineering and product: frontend architecture, APIs, data modelling, and the practices that keep a codebase healthy. I care about clear technical decisions, maintainable code, and the experience of the people using what we build.",
-        "Today I lead a small frontend team, coordinating delivery, reviewing code, and working closely with product and backend to turn requirements into practical technical solutions.",
-        "Outside client work, I build independent products such as Modullum and Piettro, write about software, and explore AI, local models, and developer tooling. I'm most useful when a problem is still ambiguous and needs both technical depth and product judgement."
+        "I'm a software developer and frontend lead based in Luanda, Angola. I build web and mobile applications, define architecture, and care about the details that make software reliable: code quality, performance, developer experience, and solutions that can grow without becoming difficult to maintain.",
+        "A large part of my work is technical leadership. I lead a small frontend team, coordinate delivery, review code, and work closely with product and backend to solve complex problems and turn requirements into practical technical decisions.",
+        "I'm also deeply interested in applied AI. I explore LLMs, Retrieval-Augmented Generation, embeddings, and semantic search through hands-on experiments such as Mini RAG, with a focus on applications that solve real problems rather than AI as an end in itself. It's an important part of how I keep learning, alongside software engineering.",
+        "Outside client work, I build independent products. As the founder of Modullum, I've taken an idea for making professional portfolios more accessible from concept to a working platform, and I continue to build products such as Piettro, write about software, and experiment with developer tooling. I'm most useful when a problem is still ambiguous and needs both technical depth and product judgement."
       ],
       "focus": [
-        "Software engineering and thoughtful architecture",
-        "Developer experience and engineering practices",
-        "Real-world digital products, from idea to release",
-        "Frontend and backend development",
+        "Software engineering and frontend architecture",
         "Technical leadership and decision-making",
-        "Open source and emerging technologies"
+        "Applied AI: LLMs, RAG and semantic search",
+        "Product building, from idea to launch",
+        "Developer experience and code quality",
+        "Open source and continuous experimentation"
       ]
     },
     "headings": ["Skills", "Education", "Licenses and certificates", "Work"],
@@ -212,7 +212,7 @@
     "about": {
       "eyebrow": "About",
       "title": "Engineering with intent",
-      "description": "I'm a software developer and frontend lead with five years of experience building web and mobile products. My work combines hands-on engineering, architecture, and technical leadership.",
+      "description": "I'm a software developer and frontend lead with five years of experience building web and mobile products. I combine hands-on engineering, architecture, technical leadership, and a growing focus on applied AI and product building.",
       "cta": "More about me"
     },
     "articles": {

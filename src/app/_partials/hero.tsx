@@ -42,7 +42,7 @@ export default async function Hero({ showActions = false }: Props) {
           <h1 className='text-4xl font-bold tracking-tight md:text-5xl'>
             Manuel Bento
           </h1>
-          <h2 className='text-lg font-medium text-muted-foreground md:text-xl'>
+          <h2 className='text-balance text-lg font-medium text-muted-foreground md:text-xl'>
             {translation('hero.title')}
           </h2>
         </div>
