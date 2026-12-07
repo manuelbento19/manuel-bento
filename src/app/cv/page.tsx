@@ -44,7 +44,7 @@ function Section({
 }) {
   return (
     <section className='space-y-2'>
-      <h2 className='border-b pb-1 text-[11px] font-bold uppercase tracking-[0.15em] text-zinc-900 dark:text-zinc-100'>
+      <h2 className='border-b pb-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-zinc-600 dark:text-zinc-300'>
         {title}
       </h2>
       {children}
@@ -57,7 +57,7 @@ export default async function CV() {
   const { about, cv } = messages as TranslateDTO
   const { cvContact } = Constants
   const locale = await getLocale()
-  const projects = getProjects(locale).slice(0, 6)
+  const projects = getProjects(locale)
 
   return (
     <div className='cv w-full px-4 pb-16 pt-32 text-zinc-800 dark:text-zinc-200'>
@@ -67,7 +67,7 @@ export default async function CV() {
         </div>
 
         <div className='cv-sheet shadow-xs overflow-hidden border bg-card p-6 text-[12px] leading-snug'>
-          <header className='grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto]'>
+          <header className='cv-header grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto]'>
             <div className='space-y-2'>
               <div className='flex items-center gap-4'>
                 <Image
@@ -88,7 +88,7 @@ export default async function CV() {
               </div>
               <p className='text-[11px] leading-snug text-zinc-500'>{cv.bio}</p>
             </div>
-            <ul className='space-y-1 text-[11px] sm:min-w-[210px]'>
+            <ul className='cv-contact space-y-1 text-[11px] sm:min-w-[210px]'>
               <li className='flex items-center gap-2'>
                 <MapPin className='size-3.5 shrink-0 text-zinc-400' />
                 <span>{cvContact.location}</span>
@@ -162,7 +162,7 @@ export default async function CV() {
             </ul>
           </header>
 
-          <div className='mt-5 grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-6'>
+          <div className='cv-body mt-5 grid sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-6'>
             <aside className='cv-sidebar space-y-5 border-b pb-5 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-6'>
               <Section title={cv.skills}>
                 <div className='space-y-1.5'>
@@ -194,7 +194,7 @@ export default async function CV() {
               </Section>
             </aside>
 
-            <main className='space-y-5 pt-5 sm:pt-0'>
+            <main className='cv-main space-y-5 pt-5 sm:pt-0'>
               <Section title={cv.experience}>
                 <div className='space-y-4'>
                   {about.work.map((item) => (
@@ -203,7 +203,7 @@ export default async function CV() {
                         <h3 className='font-semibold text-zinc-900 dark:text-zinc-100'>
                           {item.title}
                         </h3>
-                        <span className='text-[10px] text-zinc-500'>
+                        <span className='font-mono text-[9px] text-zinc-500'>
                           {item.started_date} – {item.due_date}
                         </span>
                       </header>
@@ -212,9 +212,7 @@ export default async function CV() {
                       </p>
                       <ul className='mt-1 list-disc space-y-0.5 pl-4'>
                         {item.list.slice(0, 3).map((entry) => (
-                          <li key={entry} className='line-clamp-2'>
-                            {renderStrong(entry)}
-                          </li>
+                          <li key={entry}>{renderStrong(entry)}</li>
                         ))}
                       </ul>
                     </article>
@@ -230,7 +228,7 @@ export default async function CV() {
                         <h3 className='font-semibold text-zinc-900 dark:text-zinc-100'>
                           {item.provider}
                         </h3>
-                        <span className='text-[10px] text-zinc-500'>
+                        <span className='font-mono text-[9px] text-zinc-500'>
                           {item.started_date} – {item.due_date}
                         </span>
                       </header>
@@ -246,7 +244,7 @@ export default async function CV() {
                     <h3 className='font-semibold text-zinc-900 dark:text-zinc-100'>
                       {about.license[0].provider}
                     </h3>
-                    <span className='text-[10px] text-zinc-500'>
+                    <span className='font-mono text-[9px] text-zinc-500'>
                       {about.license[0].due_date}
                     </span>
                   </header>
@@ -261,16 +259,16 @@ export default async function CV() {
 
         <div className='cv-sheet shadow-xs mt-6 break-before-page border bg-card p-6 text-[12px] leading-snug'>
           <Section title={cv.projects}>
-            <div className='grid gap-x-8 gap-y-4 sm:grid-cols-2'>
+            <div className='cv-projects grid gap-x-8 gap-y-4 sm:grid-cols-2'>
               {projects.map((project) => {
                 const url = project.link.host ?? project.link.repo
                 return (
                   <article
                     key={project.title}
-                    className='flex flex-col gap-0.5'
+                    className='flex break-inside-avoid flex-col gap-0.5'
                   >
-                    <header className='flex items-baseline justify-between gap-2'>
-                      <h3 className='font-semibold text-zinc-900 dark:text-zinc-100'>
+                    <header className='flex items-baseline justify-between gap-3'>
+                      <h3 className='shrink-0 whitespace-nowrap font-semibold text-zinc-900 dark:text-zinc-100'>
                         {project.title}
                       </h3>
                       {url && (
@@ -278,7 +276,7 @@ export default async function CV() {
                           href={url}
                           target='_blank'
                           rel='noopener noreferrer'
-                          className='shrink-0 text-[10px] text-zinc-400 hover:underline'
+                          className='max-w-[55%] truncate text-right text-[10px] text-zinc-400 hover:underline'
                         >
                           {trimUrl(url)}
                         </a>
