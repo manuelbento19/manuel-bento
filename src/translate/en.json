@@ -54,22 +54,37 @@
     "present": "Present",
     "location": "Luanda, Angola",
     "languagesList": [
-      { "name": "Portuguese", "level": "Native" },
-      { "name": "English", "level": "Professional" }
+      {
+        "name": "Portuguese",
+        "level": "Native"
+      },
+      {
+        "name": "English",
+        "level": "Professional"
+      }
     ]
   },
   "about": {
     "hero": {
-      "title": "Software Developer, Frontend Lead & Product Builder",
-      "description": "I build web, mobile, and desktop applications with a focus on architecture, code quality, and product.",
+      "title": "Software Developer · Product Builder",
+      "description": "I build software, explore engineering ideas, and turn concepts into useful digital products.",
       "data": [
-        "I am a Software Developer and Frontend Lead with experience building web, mobile, and desktop applications.",
-        "I have a particular interest in software architecture, code quality, performance, and technical leadership. I enjoy working across different layers of development, tackling technical challenges, and collaborating with teams to build scalable solutions.",
-        "I am also the founder of Modullum, where I explore the product side of technology, turning ideas into digital solutions that solve real problems.",
-        "I believe in continuous learning, knowledge sharing, and the importance of choosing the right tools and approaches for each problem."
+        "I'm a software developer and frontend lead based in Luanda, Angola. I build web and mobile applications, define architecture, and help teams ship reliable products.",
+        "My work sits between engineering and product: frontend architecture, APIs, data modelling, and the practices that keep a codebase healthy. I care about clear technical decisions, maintainable code, and the experience of the people using what we build.",
+        "Today I lead a small frontend team, coordinating delivery, reviewing code, and working closely with product and backend to turn requirements into practical technical solutions.",
+        "Outside client work, I build independent products such as Modullum and Piettro, write about software, and explore AI, local models, and developer tooling. I'm most useful when a problem is still ambiguous and needs both technical depth and product judgement."
+      ],
+      "focus": [
+        "Software engineering and thoughtful architecture",
+        "Developer experience and engineering practices",
+        "Real-world digital products, from idea to release",
+        "Frontend and backend development",
+        "Technical leadership and decision-making",
+        "Open source and emerging technologies"
       ]
     },
     "headings": ["Skills", "Education", "Licenses and certificates", "Work"],
+    "focusLabel": "Focus areas",
     "education": [
       {
         "provider": "Universidade Gregório Semedo",
@@ -135,23 +150,84 @@
           "<strong>Packaging and distribution:</strong> distributed applications with Docker."
         ]
       }
-    ]
+    ],
+    "skillsLabel": "Toolkit"
   },
   "projects": {
-    "title": "Projects that define my professional journey",
-    "description": "Throughout my career as a developer, I have worked on many projects. Many are open source, so feel free to explore the code and contribute your own improvements.",
+    "eyebrow": "Selected work",
+    "title": "Projects I've built and explored",
+    "description": "Products, open-source libraries, and engineering experiments — each one a deliberate exercise in architecture, product thinking, and craft.",
     "features": "Features",
     "data": []
   },
   "articles": {
+    "eyebrow": "Writing",
     "title": "Articles that provide tips and knowledge",
     "description": "Throughout my career as a developer, I have written several articles to help new developers stand out in the software industry.",
     "comments": "Comments",
     "data": []
   },
   "contact": {
+    "eyebrow": "Get in touch",
     "title": "Contact",
-    "description": "Don't hesitate to reach out. I'm available for work opportunities, collaborations, or just to chat about technology and software development."
+    "description": "I'm open to product work, technical leadership roles, and meaningful collaborations. If you're building something interesting, I'd like to hear about it."
+  },
+  "home": {
+    "hero": {
+      "available": "Available for select projects and roles",
+      "ctaProjects": "View projects",
+      "ctaArticles": "Read articles",
+      "ctaContact": "Get in touch"
+    },
+    "building": {
+      "eyebrow": "Currently building",
+      "title": "What I'm building",
+      "description": "Products and experiments I'm actively developing.",
+      "viewProject": "View project",
+      "items": [
+        {
+          "name": "Modullum",
+          "role": "Founder · Product Builder",
+          "description": "A no-code platform for creating, customising, and publishing professional portfolios. I own the product direction, frontend architecture, and the path from idea to release.",
+          "link": "https://modullum.com",
+          "linkLabel": "modullum.com",
+          "tags": ["Product", "No-code", "Next.js"]
+        },
+        {
+          "name": "Piettro",
+          "role": "Creator · Maintainer",
+          "description": "An open-source desktop canvas for terminals, coding agents, and notes. It explores collaborative AI agent workflows with a local-first architecture.",
+          "link": "https://github.com/manuelbento19/piettro",
+          "linkLabel": "GitHub",
+          "tags": ["Tauri 2", "Rust", "React"]
+        }
+      ]
+    },
+    "projects": {
+      "eyebrow": "Selected work",
+      "title": "Projects",
+      "description": "A focused selection of products, open-source libraries, and engineering experiments.",
+      "viewAll": "View all projects"
+    },
+    "about": {
+      "eyebrow": "About",
+      "title": "Engineering with intent",
+      "description": "I'm a software developer and frontend lead with five years of experience building web and mobile products. My work combines hands-on engineering, architecture, and technical leadership.",
+      "cta": "More about me"
+    },
+    "articles": {
+      "eyebrow": "Writing",
+      "title": "Latest articles",
+      "description": "Notes on software engineering, state management, AI, and the craft of building products.",
+      "viewAll": "All articles"
+    },
+    "contact": {
+      "eyebrow": "Contact",
+      "title": "Have a product or role in mind?",
+      "description": "I'm open to thoughtful collaborations, product work, and technical leadership opportunities. Tell me what you're building.",
+      "cta": "Start a conversation",
+      "email": "Send an email"
+    }
   },
   "notFound": {
     "title": "Why are you here?",

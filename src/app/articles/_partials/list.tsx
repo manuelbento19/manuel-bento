@@ -7,7 +7,7 @@ export default function ArticleList({ locale }: { locale: Locale }) {
   const articles = getArticles(locale)
 
   return (
-    <section className='grid grid-cols-1 gap-4 py-2 md:grid-cols-2'>
+    <section className='grid grid-cols-1 gap-6 py-2 md:grid-cols-2'>
       {articles.map((item) => (
         <ArticleCard key={item.slug} article={item} />
       ))}

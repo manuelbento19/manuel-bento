@@ -2,16 +2,26 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { ArrowLeftIcon, GitHubLogoIcon, ExternalLinkIcon } from '@radix-ui/react-icons'
+import {
+  ArrowLeftIcon,
+  GitHubLogoIcon,
+  ExternalLinkIcon
+} from '@radix-ui/react-icons'
 import { Button } from '@/components/ui/button'
 import Tag from '@/components/ui/tag'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { CheckIcon } from '@radix-ui/react-icons'
 import { getProjectBySlug, getProjects } from '@/lib/projects'
+import { getTechnologyName } from '@/lib/technologies'
 
-export const generateStaticParams = () => getProjects().map((project) => ({ slug: project.slug }))
+export const generateStaticParams = () =>
+  getProjects().map((project) => ({ slug: project.slug }))
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({
+  params
+}: {
+  params: Promise<{ slug: string }>
+}): Promise<Metadata> {
   const { slug } = await params
   const locale = await getLocale()
   const project = getProjectBySlug(slug, locale)
@@ -23,7 +33,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 }
 
-export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function ProjectPage({
+  params
+}: {
+  params: Promise<{ slug: string }>
+}) {
   const { slug } = await params
   const locale = await getLocale()
   const project = getProjectBySlug(slug, locale)
@@ -59,12 +73,23 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           </h1>
           <div className='flex flex-wrap gap-2'>
             {project.techs.map((tech) => (
-              <Tag key={tech} icon={tech} title={tech} className='rounded-md' />
+              <Tag
+                key={tech}
+                icon={tech}
+                title={getTechnologyName(tech)}
+                className='rounded-md'
+              >
+                {getTechnologyName(tech)}
+              </Tag>
             ))}
           </div>
-          <p className='max-w-3xl text-pretty text-muted-foreground md:text-lg'>{project.description}</p>
+          <p className='max-w-3xl text-pretty text-muted-foreground md:text-lg'>
+            {project.description}
+          </p>
           {project.longDescription && (
-            <p className='max-w-3xl text-pretty text-muted-foreground'>{project.longDescription}</p>
+            <p className='max-w-3xl text-pretty text-muted-foreground'>
+              {project.longDescription}
+            </p>
           )}
           {project.features && project.features.length > 0 && (
             <section className='space-y-4'>
@@ -73,7 +98,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               </h2>
               <ul className='grid max-w-3xl gap-3 sm:grid-cols-2'>
                 {project.features.map((feature) => (
-                  <li key={feature} className='flex items-start gap-2 text-sm text-muted-foreground'>
+                  <li
+                    key={feature}
+                    className='flex items-start gap-2 text-sm text-muted-foreground'
+                  >
                     <CheckIcon className='mt-0.5 size-4 shrink-0 text-emerald-500' />
                     {feature}
                   </li>
@@ -86,7 +114,11 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <footer className='flex flex-wrap items-center gap-3'>
           {project.link.repo && (
             <Button size='sm' asChild>
-              <Link href={project.link.repo} target='_blank' rel='noopener noreferrer'>
+              <Link
+                href={project.link.repo}
+                target='_blank'
+                rel='noopener noreferrer'
+              >
                 <GitHubLogoIcon className='mr-2 size-4' />
                 GitHub
               </Link>
@@ -94,9 +126,13 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
           )}
           {project.link.host && (
             <Button size='sm' variant='outline' asChild>
-              <Link href={project.link.host} target='_blank' rel='noopener noreferrer'>
+              <Link
+                href={project.link.host}
+                target='_blank'
+                rel='noopener noreferrer'
+              >
                 <ExternalLinkIcon className='mr-2 size-4' />
-                Demo
+                {project.link.host.includes('npmjs.com') ? 'npm' : 'Website'}
               </Link>
             </Button>
           )}

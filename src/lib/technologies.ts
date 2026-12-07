@@ -1,0 +1,41 @@
+const technologyNames: Record<string, string> = {
+  'ri:nextjs-fill': 'Next.js',
+  'mdi:react': 'React',
+  'bxl:typescript': 'TypeScript',
+  'skill-icons:typescript': 'TypeScript',
+  'mdi:tailwind': 'Tailwind CSS',
+  'simple-icons:zod': 'Zod',
+  'simple-icons:reacthookform': 'React Hook Form',
+  'akar-icons:postgresql-fill': 'PostgreSQL',
+  'simple-icons:vercel': 'Vercel',
+  'simple-icons:pnpm': 'pnpm',
+  'simple-icons:radixui': 'Radix UI',
+  'simple-icons:vite': 'Vite',
+  'mdi:npm': 'npm',
+  'devicon-plain:css3': 'CSS',
+  'file-icons:styledcomponents': 'styled-components',
+  'uim:vuejs': 'Vue',
+  'mdi:sass': 'Sass',
+  'mdi:nodejs': 'Node.js',
+  'logos:nodejs-icon': 'Node.js',
+  'carbon:tcp-ip-service': 'TCP/IP',
+  'mdi:docker': 'Docker',
+  'simple-icons:ollama': 'Ollama',
+  'simple-icons:qwen': 'Qwen',
+  'mdi:angular': 'Angular',
+  'simple-icons:express': 'Express',
+  'simple-icons:prisma': 'Prisma',
+  'skill-icons:prisma': 'Prisma',
+  'simple-icons:openai': 'OpenAI',
+  'ph:phosphor-logo': 'Phosphor Icons',
+  'simple-icons:tauri': 'Tauri 2',
+  'skill-icons:rust': 'Rust',
+  'logos:react': 'React',
+  'logos:python': 'Python',
+  'mdi:vector-triangle': 'Embeddings',
+  'skill-icons:vitest-light': 'Vitest'
+}
+
+export function getTechnologyName(icon: string): string {
+  return technologyNames[icon] ?? icon
+}

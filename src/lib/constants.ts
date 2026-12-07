@@ -7,15 +7,13 @@ export const skills = [
     list: [
       { name: 'JavaScript', icon: 'skill-icons:javascript' },
       { name: 'TypeScript', icon: 'skill-icons:typescript' },
-      { name: 'HTML', icon: 'skill-icons:html' },
-      { name: 'CSS', icon: 'skill-icons:css' },
       { name: 'React', icon: 'skill-icons:react-dark' },
       { name: 'Next.js', icon: 'skill-icons:nextjs-light' },
-      { name: 'React Native', icon: 'vscode-icons:file-type-reactts' },
-      { name: 'Expo', icon: 'file-icons:expo' },
       { name: 'Vue', icon: 'logos:vue' },
-      { name: 'Angular', icon: 'mdi:angular' },
       { name: 'Astro', icon: 'simple-icons:astro' },
+      { name: 'React Native', icon: 'vscode-icons:file-type-reactts' },
+      { name: 'HTML', icon: 'skill-icons:html' },
+      { name: 'CSS', icon: 'skill-icons:css' },
       { name: 'Tailwind CSS', icon: 'skill-icons:tailwindcss-light' }
     ]
   },
@@ -27,65 +25,35 @@ export const skills = [
       { name: 'Express.js', icon: 'skill-icons:expressjs-light' },
       { name: 'NestJS', icon: 'logos:nestjs' },
       { name: 'Fastify', icon: 'simple-icons:fastify' },
+      { name: 'Java', icon: 'logos:java' },
+      { name: 'Python', icon: 'logos:python' },
       { name: '.NET', icon: 'skill-icons:dotnet' },
-      { name: 'Rust', icon: 'skill-icons:rust' },
-      { name: 'Zod', icon: 'simple-icons:zod' }
+      { name: 'Rust', icon: 'skill-icons:rust' }
     ]
   },
   {
-    name: 'Databases & Data',
+    name: 'Data & Storage',
     icon: 'mdi:database',
     list: [
       { name: 'PostgreSQL', icon: 'skill-icons:postgresql-light' },
       { name: 'MySQL', icon: 'skill-icons:mysql-light' },
       { name: 'Redis', icon: 'devicon:redis' },
+      { name: 'Prisma', icon: 'skill-icons:prisma' },
       { name: 'Firebase', icon: 'devicon:firebase' },
-      { name: 'Supabase', icon: 'simple-icons:supabase' },
-      { name: 'Prisma', icon: 'skill-icons:prisma' }
+      { name: 'Supabase', icon: 'simple-icons:supabase' }
     ]
   },
   {
-    name: 'Architecture & Engineering',
-    icon: 'mdi:sitemap',
-    list: [
-      { name: 'Software Architecture', icon: 'mdi:vector-polyline' },
-      { name: 'Micro Frontends', icon: 'mdi:view-dashboard' },
-      { name: 'REST APIs', icon: 'mdi:api' },
-      { name: 'CI/CD', icon: 'mdi:source-branch-sync' },
-      { name: 'Code Review', icon: 'mdi:code-tags-check' },
-      { name: 'Code Quality', icon: 'mdi:check-decagram' },
-      {
-        name: 'Performance Optimization',
-        icon: 'mdi:speedometer'
-      },
-      { name: 'Technical Leadership', icon: 'mdi:account-supervisor' },
-      { name: 'System Integration', icon: 'mdi:connection' }
-    ]
-  },
-  {
-    name: 'Tools & DevOps',
+    name: 'Systems & Delivery',
     icon: 'fluent:window-dev-tools-24-regular',
     list: [
-      { name: 'Docker', icon: 'logos:docker-icon' },
       { name: 'Linux', icon: 'logos:linux-tux' },
+      { name: 'Docker', icon: 'logos:docker-icon' },
       { name: 'Git', icon: 'logos:git-icon' },
-      { name: 'GitHub', icon: 'skill-icons:github-light' },
-      { name: 'GitLab', icon: 'devicon:gitlab' },
-      { name: 'Bitbucket', icon: 'devicon:bitbucket' },
-      { name: 'Azure', icon: 'vscode-icons:file-type-azure' },
+      { name: 'CI/CD', icon: 'mdi:source-branch-sync' },
       { name: 'Vercel', icon: 'simple-icons:vercel' },
       { name: 'Cloudflare', icon: 'simple-icons:cloudflare' },
-      { name: 'Bash', icon: 'devicon-plain:bash' },
-      { name: 'PowerShell', icon: 'vscode-icons:file-type-powershell' },
-      { name: 'pnpm', icon: 'simple-icons:pnpm' },
-      { name: 'npm', icon: 'simple-icons:npm' },
-      { name: 'Vite', icon: 'simple-icons:vite' },
-      { name: 'Jira', icon: 'devicon:jira' },
-      { name: 'Notion', icon: 'devicon:notion' },
-      { name: 'Trello', icon: 'devicon:trello' },
-      { name: 'VS Code', icon: 'vscode-icons:file-type-vscode' },
-      { name: 'Visual Studio', icon: 'devicon:visualstudio' },
-      { name: 'IntelliJ', icon: 'devicon:intellij' }
+      { name: 'Bash', icon: 'devicon-plain:bash' }
     ]
   },
   {
@@ -99,6 +67,35 @@ export const skills = [
     ]
   },
   {
+    name: 'AI & Experimentation',
+    icon: 'mdi:robot',
+    list: [
+      { name: 'LLMs', icon: 'mdi:brain' },
+      { name: 'RAG', icon: 'mdi:database-search' },
+      { name: 'Embeddings', icon: 'mdi:vector-triangle' },
+      { name: 'Ollama', icon: 'simple-icons:ollama' },
+      { name: 'OpenAI', icon: 'simple-icons:openai' },
+      { name: 'Claude', icon: 'simple-icons:claude' },
+      { name: 'Gemini', icon: 'simple-icons:googlegemini' },
+      { name: 'Cursor', icon: 'simple-icons:cursor' },
+      { name: 'GitHub Copilot', icon: 'simple-icons:githubcopilot' }
+    ]
+  },
+  {
+    name: 'Architecture & Leadership',
+    icon: 'mdi:sitemap',
+    list: [
+      { name: 'Software Architecture', icon: 'mdi:vector-polyline' },
+      { name: 'Micro Frontends', icon: 'mdi:view-dashboard' },
+      { name: 'REST APIs', icon: 'mdi:api' },
+      { name: 'Code Review', icon: 'mdi:code-tags-check' },
+      { name: 'Code Quality', icon: 'mdi:check-decagram' },
+      { name: 'Performance Optimization', icon: 'mdi:speedometer' },
+      { name: 'Technical Leadership', icon: 'mdi:account-supervisor' },
+      { name: 'System Integration', icon: 'mdi:connection' }
+    ]
+  },
+  {
     name: 'Design & UI',
     icon: 'mdi:palette',
     list: [
@@ -107,24 +104,7 @@ export const skills = [
       { name: 'Framer Motion', icon: 'simple-icons:framer' },
       { name: 'Storybook', icon: 'logos:storybook-icon' },
       { name: 'Sass', icon: 'skill-icons:sass' },
-      { name: 'styled-components', icon: 'skill-icons:styledcomponents' },
       { name: 'UI/UX Design', icon: 'mdi:palette-swatch' }
-    ]
-  },
-  {
-    name: 'AI & Developer Tools',
-    icon: 'mdi:robot',
-    list: [
-      { name: 'OpenAI', icon: 'simple-icons:openai' },
-      { name: 'Claude', icon: 'simple-icons:claude' },
-      { name: 'Gemini', icon: 'simple-icons:googlegemini' },
-      { name: 'Cursor', icon: 'simple-icons:cursor' },
-      { name: 'GitHub Copilot', icon: 'simple-icons:githubcopilot' },
-      { name: 'OpenCode', icon: 'simple-icons:opencode' },
-      { name: 'Perplexity', icon: 'simple-icons:perplexity' },
-      { name: 'Ollama', icon: 'simple-icons:ollama' },
-      { name: 'v0', icon: 'simple-icons:v0' },
-      { name: 'DeepSeek', icon: 'simple-icons:deepseek' }
     ]
   }
 ]
@@ -134,7 +114,7 @@ export const projects: Project[] = [
     title: 'Modullum',
     wallpaper: '/projects/modullum.png',
     description:
-      'Plataforma no-code para criar, personalizar e publicar portfólios profissionais em minutos, com editor visual drag-and-drop e domínio próprio.',
+      'Plataforma no-code para criar, personalizar e publicar portfólios profissionais, com editor visual e domínio próprio.',
     longDescription:
       'Como fundador da Modullum, desenvolvi uma plataforma que permite a qualquer pessoa publicar um portfólio profissional sem escrever código. O fluxo combina autenticação com GitHub/Google, um editor visual drag-and-drop e publicação num clique, substituindo a montagem manual de templates, hosting e integrações. A plataforma inclui importação de projetos do GitHub, analytics de visitas, cartão de visita digital com QR code, tema claro/escuro e suporte PT/EN, com planos Free e Pro e billing integrado.',
     features: [
@@ -163,6 +143,124 @@ export const projects: Project[] = [
     ]
   },
   {
+    title: 'Piettro',
+    wallpaper: '/projects/piettro.png',
+    description:
+      'Aplicação desktop local-first que reúne terminais, agentes de código e notas num canvas por projeto.',
+    longDescription:
+      'Piettro é uma aplicação desktop open-source para orquestrar fluxos de trabalho com agentes de IA. Cada workspace aponta para uma pasta de projeto e reúne terminais, agentes e notas num canvas onde as sessões se ligam por arestas para controlar a troca de mensagens. Inclui um CLI local que permite às sessões inspecionar e alterar o workspace. Construído com Tauri 2, Rust, React, TypeScript e Vite; versão v1.0.0.',
+    features: [
+      'Workspaces por pasta de projeto, com ícones, cores e viewport memorizado',
+      'Canvas com nós de terminal, agente e notas Markdown',
+      'Sessões de agente ligadas por arestas para controlar mensagens',
+      'CLI local para inspecionar e alterar o workspace',
+      'Persistência em SQLite e canal de controlo local protegido por token',
+      'Aplicação desktop multiplataforma com Tauri 2'
+    ],
+    link: {
+      repo: 'https://github.com/manuelbento19/piettro'
+    },
+    techs: [
+      'simple-icons:tauri',
+      'skill-icons:rust',
+      'logos:react',
+      'skill-icons:typescript',
+      'simple-icons:vite'
+    ]
+  },
+  {
+    title: 'Mini RAG',
+    wallpaper: '/projects/mini-rag.png',
+    description:
+      'Sistema RAG local e minimalista que responde a perguntas sobre documentos Markdown com Ollama, sem chaves de API na nuvem.',
+    longDescription:
+      'Mini RAG explora, de forma prática, o ciclo completo de Retrieval-Augmented Generation. Os documentos são divididos em chunks, convertidos em embeddings e comparados por similaridade de cosseno com a pergunta; os trechos mais relevantes são enviados ao modelo local para gerar a resposta. Corre inteiramente com Ollama e Qwen, sem dependência de APIs externas.',
+    features: [
+      'Chunking de documentos Markdown',
+      'Embeddings e pesquisa semântica com similaridade de cosseno',
+      'Modelos locais via Ollama (Qwen e nomic-embed-text)',
+      'CLI em Python para perguntar sobre a coleção de documentos',
+      'Sem chaves de API ou serviços na nuvem'
+    ],
+    link: {
+      repo: 'https://github.com/manuelbento19/mini-rag'
+    },
+    techs: [
+      'logos:python',
+      'simple-icons:ollama',
+      'simple-icons:qwen',
+      'mdi:vector-triangle'
+    ]
+  },
+  {
+    title: 'Smart Service Desk',
+    wallpaper: '/projects/smart-service-desk.png',
+    description:
+      'API REST de suporte ao cliente para explorar autenticação, autorização, paginação, concorrência e testes automatizados.',
+    longDescription:
+      'Smart Service Desk é uma API de gestão de reclamações inspirada em operações reais de suporte. O projeto explora autenticação JWT, controlo de acesso por papéis, propriedade de recursos, paginação por offset e cursor, locking otimista para atualizações concorrentes, validação com Zod e documentação OpenAPI 3.1. Inclui testes de integração automatizados com Vitest e Supertest.',
+    features: [
+      'Autenticação JWT e autorização por papéis',
+      'Criação e gestão de reclamações com regras de negócio',
+      'Paginação por offset e por cursor',
+      'Locking otimista para atualizações concorrentes',
+      'Validação com Zod e documentação OpenAPI 3.1',
+      'Testes de integração com Vitest e Supertest'
+    ],
+    link: {
+      repo: 'https://github.com/manuelbento19/smart-service-desk'
+    },
+    techs: [
+      'logos:nodejs-icon',
+      'skill-icons:typescript',
+      'simple-icons:express',
+      'skill-icons:prisma',
+      'akar-icons:postgresql-fill',
+      'skill-icons:vitest-light'
+    ]
+  },
+  {
+    title: '@bentoo/state-man',
+    wallpaper: '/projects/state-man.png',
+    description:
+      'Biblioteca open-source de gestão de estado para React, com selectors, persistência e sincronização entre separadores.',
+    longDescription:
+      'Uma biblioteca leve e totalmente tipada para gerir estado em React, pensada como alternativa simples ao Zustand e à Context API. Inclui selectors para subscrições específicas, persistência de estado e sincronização entre separadores do browser.',
+    features: [
+      'API minimalista e previsível',
+      'Selectors para subscrições específicas',
+      'Persistência de estado',
+      'Sincronização entre separadores',
+      'Totalmente tipada em TypeScript',
+      'Publicada no npm'
+    ],
+    link: {
+      repo: 'https://github.com/manuelbento19/state-man',
+      host: 'https://www.npmjs.com/package/@bentoo/state-man'
+    },
+    techs: ['mdi:react', 'bxl:typescript', 'mdi:npm']
+  },
+  {
+    title: '@bentoo/react-lazy',
+    wallpaper: '/projects/react-lazy.png',
+    description:
+      'Biblioteca open-source para lazy loading em React, que carrega componentes apenas quando entram na viewport.',
+    longDescription:
+      'Uma biblioteca leve para carregar componentes e imagens apenas quando ficam visíveis, com fallback e callbacks opcionais. Funciona com Next.js, React 18 e TypeScript, e ajuda a reduzir o bundle inicial e o tempo de interação.',
+    features: [
+      'Lazy loading de componentes e imagens na viewport',
+      'Fallback e callbacks opcionais quando o elemento fica visível',
+      'Compatível com Next.js, React 18 e TypeScript',
+      'Totalmente tipada e tree-shakable',
+      'Publicada no npm'
+    ],
+    link: {
+      repo: 'https://github.com/manuelbento19/react-lazy',
+      host: 'https://www.npmjs.com/package/@bentoo/react-lazy'
+    },
+    techs: ['mdi:react', 'bxl:typescript', 'mdi:npm']
+  },
+  {
     title: 'RODIVA',
     wallpaper: '/projects/rodiva.png',
     description:
@@ -180,45 +278,13 @@ export const projects: Project[] = [
     link: {
       host: 'https://rodiva.cc'
     },
-    techs: ['mdi:react', 'bxl:typescript', 'simple-icons:vite', 'mdi:tailwind', 'simple-icons:zod']
-  },
-  {
-    title: '@bentoo/state-man',
-    wallpaper: '/projects/state-man.png',
-    description:
-      'Biblioteca open-source e leve para gestão de estado em React, pensada como uma alternativa simples ao Zustand e à Context API.',
-    longDescription:
-      'Criei o @bentoo/state-man para simplificar a gestão de estado em aplicações React, sem o boilerplate da Context API e sem o peso de bibliotecas maiores. A API é pequena, previsível e totalmente tipada, tornando o store fácil de integrar em projetos existentes.',
-    features: [
-      'API mínima e previsível, inspirada em soluções leves do ecossistema React',
-      'Alternativa à Context API sem boilerplate',
-      'Totalmente tipada em TypeScript',
-      'Fácil de integrar em projetos React existentes'
-    ],
-    link: {
-      repo: 'https://github.com/manuelbento19/state-man',
-      host: 'https://www.npmjs.com/package/@bentoo/state-man'
-    },
-    techs: ['mdi:react','bxl:typescript',"mdi:npm"]
-  },
-  {
-    title: '@bentoo/react-lazy',
-    wallpaper: '/projects/react-lazy.png',
-    description:
-      'Biblioteca open-source para lazy loading em React, que carrega componentes apenas quando entram na viewport.',
-    longDescription:
-      'Criei o @bentoo/react-lazy para tornar o lazy loading mais simples em React. Em vez de depender apenas do scroll, a biblioteca carrega componentes de forma assíncrona quando estes ficam visíveis no ecrã, mantendo o bundle inicial mais leve e a experiência mais fluida. Integra-se com fallbacks e Suspense e está publicada no npm.',
-    features: [
-      'Componentes carregados apenas quando visíveis na viewport',
-      'Monitorização da entrada dos elementos no ecrã',
-      'Integração com fallbacks e Suspense',
-      'Biblioteca tipada em TypeScript e publicada no npm'
-    ],
-    link: {
-      repo: 'https://github.com/manuelbento19/react-lazy',
-      host: 'https://www.npmjs.com/package/@bentoo/react-lazy'
-    },
-    techs: ['mdi:react','bxl:typescript',"mdi:npm"]
+    techs: [
+      'mdi:react',
+      'bxl:typescript',
+      'simple-icons:vite',
+      'mdi:tailwind',
+      'simple-icons:zod'
+    ]
   },
   {
     title: 'LinkLook',
@@ -275,7 +341,7 @@ export const projects: Project[] = [
       'Build e deploy por aplicação com Vite'
     ],
     link: {
-      repo: 'https://github.com/manuelbento19/micro-frontend',
+      repo: 'https://github.com/manuelbento19/micro-frontend'
     },
     techs: [
       'mdi:react',

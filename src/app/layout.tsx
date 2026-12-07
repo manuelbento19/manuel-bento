@@ -6,8 +6,8 @@ import { cn } from '@/lib/utils'
 import Header from '@/components/ui/header'
 import { getLocale, getMessages } from 'next-intl/server'
 import { NextIntlClientProvider } from 'next-intl'
-import {Analytics} from '@vercel/analytics/next';
-import { Toaster } from 'sonner';
+import { Analytics } from '@vercel/analytics/next'
+import { Toaster } from 'sonner'
 
 const geistSans = localFont({
   src: './fonts/GeistVF.woff',
@@ -26,19 +26,34 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     metadataBase: new URL('https://bentooo.vercel.app'),
     title: {
-      default: 'Manuel Bento - Software Developer',
-      template: '%s | MB'
+      default: 'Manuel Bento — Software Developer · Product Builder',
+      template: '%s | Manuel Bento'
     },
-    description: 'Passionate about technology, specialized in Frontend Development.',
-    keywords: ['developer', 'portfolio', 'frontend', 'manuelbento19', 'Manuel Bento'],
+    description:
+      'I build software, explore engineering ideas, and turn concepts into useful digital products. Software developer, frontend lead, and product builder.',
+    keywords: [
+      'Manuel Bento',
+      'software developer',
+      'product builder',
+      'frontend lead',
+      'software architecture',
+      'React',
+      'Next.js',
+      'TypeScript',
+      'portfolio',
+      'Angola'
+    ],
+    authors: [{ name: 'Manuel Bento', url: 'https://bentooo.vercel.app' }],
+    creator: 'Manuel Bento',
     alternates: {
       types: {
         'application/rss+xml': locale === 'en' ? '/feed.en.xml' : '/feed.xml'
       }
     },
     openGraph: {
-      title: 'Manuel Bento',
-      description: 'Passionate about technology, specialized in Frontend Development.',
+      title: 'Manuel Bento — Software Developer · Product Builder',
+      description:
+        'I build software, explore engineering ideas, and turn concepts into useful digital products.',
       url: 'https://bentooo.vercel.app',
       siteName: 'Manuel Bento',
       images: [
@@ -52,7 +67,9 @@ export async function generateMetadata(): Promise<Metadata> {
       type: 'website'
     },
     twitter: {
-      title: 'Manuel Bento',
+      title: 'Manuel Bento — Software Developer · Product Builder',
+      description:
+        'I build software, explore engineering ideas, and turn concepts into useful digital products.',
       card: 'summary_large_image',
       images: [
         {
@@ -87,7 +104,7 @@ export default async function RootLayout({
           </NextIntlClientProvider>
         </ThemeProvider>
       </body>
-      <Analytics/>
+      <Analytics />
     </html>
   )
 }

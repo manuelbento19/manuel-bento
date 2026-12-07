@@ -4,6 +4,7 @@ import { getLocale, getMessages, getTranslations } from 'next-intl/server'
 import { Mail, MapPin, Phone, Globe, Github, Linkedin } from 'lucide-react'
 import { Constants } from '@/lib'
 import { getProjects } from '@/lib/projects'
+import { getTechnologyName } from '@/lib/technologies'
 import { TranslateDTO } from '@/types'
 import PrintButton from './_partials/print-button'
 
@@ -24,34 +25,6 @@ function renderStrong(content: string) {
 
 function trimUrl(url: string) {
   return url.replace(/^https?:\/\//, '').replace(/\/$/, '')
-}
-
-const techNames: Record<string, string> = {
-  'ri:nextjs-fill': 'Next.js',
-  'mdi:react': 'React',
-  'bxl:typescript': 'TypeScript',
-  'mdi:tailwind': 'Tailwind CSS',
-  'simple-icons:zod': 'Zod',
-  'simple-icons:reacthookform': 'React Hook Form',
-  'akar-icons:postgresql-fill': 'PostgreSQL',
-  'simple-icons:vercel': 'Vercel',
-  'simple-icons:pnpm': 'pnpm',
-  'simple-icons:radixui': 'Radix UI',
-  'simple-icons:vite': 'Vite',
-  'mdi:npm': 'npm',
-  'devicon-plain:css3': 'CSS',
-  'file-icons:styledcomponents': 'styled-components',
-  'uim:vuejs': 'Vue',
-  'mdi:sass': 'Sass',
-  'mdi:nodejs': 'Node.js',
-  'carbon:tcp-ip-service': 'TCP/IP',
-  'mdi:docker': 'Docker',
-  'simple-icons:ollama': 'Ollama',
-  'mdi:angular': 'Angular',
-  'simple-icons:express': 'Express',
-  'simple-icons:prisma': 'Prisma',
-  'simple-icons:openai': 'OpenAI',
-  'ph:phosphor-logo': 'Phosphor Icons'
 }
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -84,7 +57,7 @@ export default async function CV() {
   const { about, cv } = messages as TranslateDTO
   const { cvContact } = Constants
   const locale = await getLocale()
-  const projects = getProjects(locale)
+  const projects = getProjects(locale).slice(0, 6)
 
   return (
     <div className='cv w-full px-4 pb-16 pt-32 text-zinc-800 dark:text-zinc-200'>
@@ -93,7 +66,7 @@ export default async function CV() {
           <PrintButton label={cv.print} />
         </div>
 
-        <div className='cv-sheet overflow-hidden border bg-card p-6 text-[12px] leading-snug shadow-xs'>
+        <div className='cv-sheet shadow-xs overflow-hidden border bg-card p-6 text-[12px] leading-snug'>
           <header className='grid gap-4 sm:grid-cols-[minmax(0,1fr)_auto]'>
             <div className='space-y-2'>
               <div className='flex items-center gap-4'>
@@ -113,9 +86,7 @@ export default async function CV() {
                   </p>
                 </div>
               </div>
-              <p className='text-[11px] leading-snug text-zinc-500'>
-                {cv.bio}
-              </p>
+              <p className='text-[11px] leading-snug text-zinc-500'>{cv.bio}</p>
             </div>
             <ul className='space-y-1 text-[11px] sm:min-w-[210px]'>
               <li className='flex items-center gap-2'>
@@ -288,7 +259,7 @@ export default async function CV() {
           </div>
         </div>
 
-        <div className='cv-sheet mt-6 break-before-page border bg-card p-6 text-[12px] leading-snug shadow-xs'>
+        <div className='cv-sheet shadow-xs mt-6 break-before-page border bg-card p-6 text-[12px] leading-snug'>
           <Section title={cv.projects}>
             <div className='grid gap-x-8 gap-y-4 sm:grid-cols-2'>
               {projects.map((project) => {
@@ -317,12 +288,8 @@ export default async function CV() {
                       {project.description}
                     </p>
                     <p className='text-[10px] leading-snug text-zinc-500'>
-                      <span className='font-semibold'>
-                        {cv.technologies}:
-                      </span>{' '}
-                      {project.techs
-                        .map((tech) => techNames[tech] ?? tech)
-                        .join(', ')}
+                      <span className='font-semibold'>{cv.technologies}:</span>{' '}
+                      {project.techs.map(getTechnologyName).join(', ')}
                     </p>
                   </article>
                 )

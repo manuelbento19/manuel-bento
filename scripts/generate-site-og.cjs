@@ -134,7 +134,7 @@ function renderCard({ photo }) {
             letterSpacing: '1px'
           }
         },
-        'Software Developer · Frontend Specialist'
+        'Software Developer · Product Builder'
       )
     ),
     el(

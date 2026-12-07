@@ -1,11 +1,14 @@
 import { type Project } from '@/types'
 
-type ProjectTranslation = Pick<Project, 'description' | 'longDescription' | 'features'>
+type ProjectTranslation = Pick<
+  Project,
+  'description' | 'longDescription' | 'features'
+>
 
 export const projectsEn: Record<string, ProjectTranslation> = {
   modullum: {
     description:
-      'No-code platform to create, customise, and publish professional portfolios in minutes with a visual drag-and-drop editor and your own domain.',
+      'A no-code platform for creating, customising, and publishing professional portfolios, with a visual editor and your own domain.',
     longDescription:
       'As the founder of Modullum, I developed a platform that lets anyone publish a professional portfolio without writing code. The flow combines GitHub/Google sign-in, a visual drag-and-drop editor, and one-click publishing, replacing the manual setup of templates, hosting, and integrations. The platform includes GitHub project import, visit analytics, a digital business card with QR code, light/dark theme, and PT/EN support, with Free and Pro plans and integrated billing.',
     features: [
@@ -16,6 +19,74 @@ export const projectsEn: Record<string, ProjectTranslation> = {
       'Digital business card with QR code',
       'Responsive portfolio with light/dark theme and PT/EN support',
       'Free and Pro plans with integrated billing'
+    ]
+  },
+  piettro: {
+    description:
+      'A local-first desktop application that brings terminals, coding agents, and notes together on a per-project canvas.',
+    longDescription:
+      'Piettro is an open-source desktop application for orchestrating workflows with AI agents. Each workspace points at a project folder and combines terminals, agents, and notes on a canvas where sessions connect through edges to control messaging. A bundled local CLI lets sessions inspect and change the workspace. Built with Tauri 2, Rust, React, TypeScript, and Vite; v1.0.0.',
+    features: [
+      'Workspaces per project folder, with icons, colours, and a remembered viewport',
+      'Canvas with terminal, agent, and Markdown note nodes',
+      'Agent sessions connected by edges to control messaging',
+      'Local CLI to inspect and change the workspace',
+      'SQLite persistence and a token-guarded local control channel',
+      'Cross-platform desktop application with Tauri 2'
+    ]
+  },
+  'mini-rag': {
+    description:
+      'A minimal local RAG system that answers questions about Markdown documents with Ollama, without cloud API keys.',
+    longDescription:
+      'Mini RAG explores the full Retrieval-Augmented Generation loop in practice. Documents are split into chunks, converted into embeddings, and compared with the question using cosine similarity; the most relevant passages are sent to a local model to generate the answer. It runs entirely with Ollama and Qwen, with no external API dependency.',
+    features: [
+      'Chunking of Markdown documents',
+      'Embeddings and semantic search with cosine similarity',
+      'Local models via Ollama (Qwen and nomic-embed-text)',
+      'Python CLI for asking questions about the document collection',
+      'No API keys or cloud services'
+    ]
+  },
+  'smart-service-desk': {
+    description:
+      'A customer support REST API exploring authentication, authorization, pagination, concurrency, and automated testing.',
+    longDescription:
+      'Smart Service Desk is a complaint management API inspired by real customer support operations. The project explores JWT authentication, role-based access control, resource ownership, offset and cursor pagination, optimistic locking for concurrent updates, Zod validation, and OpenAPI 3.1 documentation. It includes automated integration tests with Vitest and Supertest.',
+    features: [
+      'JWT authentication and role-based authorization',
+      'Complaint creation and management with business rules',
+      'Offset and cursor-based pagination',
+      'Optimistic locking for concurrent updates',
+      'Zod validation and OpenAPI 3.1 documentation',
+      'Integration tests with Vitest and Supertest'
+    ]
+  },
+  'bentoo-state-man': {
+    description:
+      'An open-source React state management library with selectors, persistence, and cross-tab synchronisation.',
+    longDescription:
+      'A lightweight, fully typed library for managing state in React, designed as a simple alternative to Zustand and the Context API. It includes selectors for targeted subscriptions, state persistence, and synchronisation across browser tabs.',
+    features: [
+      'Minimal and predictable API',
+      'Selectors for targeted subscriptions',
+      'State persistence',
+      'Cross-tab synchronisation',
+      'Fully typed in TypeScript',
+      'Published on npm'
+    ]
+  },
+  'bentoo-react-lazy': {
+    description:
+      'An open-source React library for lazy loading that loads components only when they enter the viewport.',
+    longDescription:
+      'A lightweight library for loading components and images only when they become visible, with optional fallbacks and callbacks. It works with Next.js, React 18, and TypeScript, helping reduce the initial bundle and time to interaction.',
+    features: [
+      'Viewport-based lazy loading for components and images',
+      'Optional fallbacks and callbacks when an element becomes visible',
+      'Works with Next.js, React 18, and TypeScript',
+      'Fully typed and tree-shakable',
+      'Published on npm'
     ]
   },
   rodiva: {
@@ -30,30 +101,6 @@ export const projectsEn: Record<string, ProjectTranslation> = {
       'AI assistant for recommendations and cost analysis',
       'Smart alerts for deadlines and services',
       'Installable PWA, 100% offline, and no account required'
-    ]
-  },
-  'bentoo-state-man': {
-    description:
-      'A lightweight open-source state management library for React, designed as a simple alternative to Zustand and the Context API.',
-    longDescription:
-      'I created @bentoo/state-man to simplify state management in React applications without the Context API boilerplate or the weight of larger libraries. The API is small, predictable, and fully typed, making the store easy to integrate into existing projects.',
-    features: [
-      'Minimal and predictable API, inspired by lightweight solutions in the React ecosystem',
-      'Context API alternative without boilerplate',
-      'Fully typed in TypeScript',
-      'Easy to integrate into existing React projects'
-    ]
-  },
-  'bentoo-react-lazy': {
-    description:
-      'An open-source React library for lazy loading that loads components only when they enter the viewport.',
-    longDescription:
-      'I created @bentoo/react-lazy to make lazy loading simpler in React. Instead of relying only on scroll, the library loads components asynchronously when they become visible on screen, keeping the initial bundle lighter and the experience smoother. It integrates with fallbacks and Suspense and is published on npm.',
-    features: [
-      'Components loaded only when visible in the viewport',
-      'Monitoring of when elements enter the screen',
-      'Integration with fallbacks and Suspense',
-      'TypeScript-typed library published on npm'
     ]
   },
   linklook: {

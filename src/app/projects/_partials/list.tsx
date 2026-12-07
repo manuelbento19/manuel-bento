@@ -8,7 +8,7 @@ export default async function ProjectList() {
   const projects = getProjects(locale)
 
   return (
-    <section className='grid grid-cols-1 gap-4 py-2 md:grid-cols-2'>
+    <section className='grid grid-cols-1 gap-6 py-2 md:grid-cols-2'>
       {projects.map((item) => (
         <ProjectCard key={item.title} project={item} />
       ))}
